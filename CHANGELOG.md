@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- feat: hexagonal payroll domain (earnings, deductions, pay periods), RunPayroll use case, restartable Spring Batch adapter with an H2 job repository and Parquet export
 - Initial project structure from the factory utility template.
