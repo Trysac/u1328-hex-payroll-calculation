@@ -64,12 +64,10 @@ public final class ParquetPayslipExporter implements PayslipExporter, AutoClosea
     }
     this.maxRows = maxRows;
     try {
-      org.apache.hadoop.conf.Configuration configuration =
-          new org.apache.hadoop.conf.Configuration();
+      // A plain NIO OutputFile keeps the writer away from the Hadoop FileSystem layer, which
+      // refuses to start on Windows without HADOOP_HOME and winutils.exe.
       this.writer =
-          AvroParquetWriter.<GenericRecord>builder(
-                  org.apache.parquet.hadoop.util.HadoopOutputFile.fromPath(
-                      new org.apache.hadoop.fs.Path(file.toAbsolutePath().toUri()), configuration))
+          AvroParquetWriter.<GenericRecord>builder(new NioOutputFile(file.toAbsolutePath()))
               .withSchema(ROW_SCHEMA)
               .withCompressionCodec(CompressionCodecName.UNCOMPRESSED)
               // Plain, uncompressed pages keep the file readable with the dependency set of this
