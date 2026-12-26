@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Spring Batch 6.1 and Spring Framework 7 (GHSA-96vf-qc2m-7q49). An application that uses `PayrollBatchAdapter` must move to them too.
+
 ### Added
 
 - feat: hexagonal payroll domain (earnings, deductions, pay periods), RunPayroll use case, restartable Spring Batch adapter with an H2 job repository and Parquet export

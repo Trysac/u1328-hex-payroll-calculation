@@ -3,8 +3,8 @@ package io.github.trysac.hex_payroll_calculation.adapters.in.batch;
 import io.github.trysac.hex_payroll_calculation.domain.Employee;
 import java.util.List;
 import java.util.Objects;
-import org.springframework.batch.item.ExecutionContext;
-import org.springframework.batch.item.ItemStreamReader;
+import org.springframework.batch.infrastructure.item.ExecutionContext;
+import org.springframework.batch.infrastructure.item.ItemStreamReader;
 
 /**
  * Restartable in-memory reader over the employees of one payroll run.

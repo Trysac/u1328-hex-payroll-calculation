@@ -5,15 +5,16 @@ import io.github.trysac.hex_payroll_calculation.domain.Employee;
 import io.github.trysac.hex_payroll_calculation.domain.PayPeriod;
 import io.github.trysac.hex_payroll_calculation.domain.Payslip;
 import java.util.Objects;
-import org.springframework.batch.core.Job;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.configuration.support.MapJobRegistry;
+import org.springframework.batch.core.job.Job;
+import org.springframework.batch.core.job.JobExecution;
 import org.springframework.batch.core.job.builder.JobBuilder;
-import org.springframework.batch.core.launch.support.TaskExecutorJobLauncher;
+import org.springframework.batch.core.job.parameters.JobParameters;
+import org.springframework.batch.core.launch.support.TaskExecutorJobOperator;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.builder.StepBuilder;
-import org.springframework.batch.item.ItemProcessor;
-import org.springframework.batch.item.ItemWriter;
+import org.springframework.batch.infrastructure.item.ItemProcessor;
+import org.springframework.batch.infrastructure.item.ItemWriter;
 import org.springframework.transaction.PlatformTransactionManager;
 
 /**
@@ -67,7 +68,8 @@ public final class PayrollBatchAdapter {
         };
     var step =
         new StepBuilder("payrollStep", jobRepository)
-            .<Employee, Payslip>chunk(CHUNK_SIZE, transactionManager)
+            .<Employee, Payslip>chunk(CHUNK_SIZE)
+            .transactionManager(transactionManager)
             .reader(reader)
             .processor(processor)
             .writer(writer)
@@ -80,13 +82,14 @@ public final class PayrollBatchAdapter {
    *
    * @param job the job to launch
    * @return the job execution
-   * @throws Exception when the launcher cannot be initialized or the job fails
+   * @throws Exception when the operator cannot be initialized or the job fails
    */
   public JobExecution launch(Job job) throws Exception {
     Objects.requireNonNull(job, "job");
-    TaskExecutorJobLauncher launcher = new TaskExecutorJobLauncher();
-    launcher.setJobRepository(jobRepository);
-    launcher.afterPropertiesSet();
-    return launcher.run(job, new JobParameters());
+    TaskExecutorJobOperator operator = new TaskExecutorJobOperator();
+    operator.setJobRepository(jobRepository);
+    operator.setJobRegistry(new MapJobRegistry());
+    operator.afterPropertiesSet();
+    return operator.start(job, new JobParameters());
   }
 }

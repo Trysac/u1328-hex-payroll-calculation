@@ -68,7 +68,7 @@
       <dependency>
         <groupId>io.micrometer</groupId>
         <artifactId>micrometer-bom</artifactId>
-        <version>1.15.12</version>
+        <version>1.18.1</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -100,7 +100,7 @@
       <dependency>
         <groupId>org.springframework.data</groupId>
         <artifactId>spring-data-commons</artifactId>
-        <version>3.5.12</version>
+        <version>4.1.1</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -126,7 +126,7 @@
     <dependency>
       <groupId>org.springframework.batch</groupId>
       <artifactId>spring-batch-core</artifactId>
-      <version>5.2.6</version>
+      <version>6.1.1</version>
     </dependency>
     <dependency>
       <groupId>com.h2database</groupId>
